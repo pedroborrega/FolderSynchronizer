@@ -14,7 +14,7 @@ class ArgChecker
 		string syncInterval = args[2];
 		string logFilePath = args[3];
 
-		if (!FileSystemService.IsValidDirectoryPath(sourceDirectory) || !Directory.Exists(sourceDirectory))
+		if (!FileSystemService.IsValidDirectoryPath(sourceDirectory))
 			ExitWithError("Invalid source directory path.");
 		
 		if (!Directory.Exists(sourceDirectory))
@@ -27,9 +27,7 @@ class ArgChecker
 			ExitWithError("Synchronization interval must be a positive integer.");
 
 		if (!FileSystemService.IsValidFilePath(logFilePath))
-		{
 			ExitWithError("Invalid log file path.");
-		}
 
 		//create replica dir and logfile if they do not exist
 		FileSystemService.EnsureDirectoryExists(replicaDirectory);

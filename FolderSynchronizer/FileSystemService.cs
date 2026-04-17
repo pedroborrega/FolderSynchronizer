@@ -75,20 +75,4 @@ class FileSystemService
 		if (Directory.Exists(directoryPath))
 			Directory.Delete(directoryPath, true);
 	}
-
-	public static void CleanDirectory(string directoryPath)
-	{
-		if (!Directory.Exists(directoryPath))
-			return;
-
-		foreach (string filePath in Directory.GetFiles(directoryPath))
-		{
-			File.Delete(filePath);
-		}
-
-		foreach (string childDirectoryPath in Directory.GetDirectories(directoryPath))
-		{
-			Directory.Delete(childDirectoryPath, true);
-		}
-	}
 }
